@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Prehistoric Park</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://and-97.github.io/J2ME.js/dist/j2me.js"></script>
+    <style>
+        body { margin: 0; background: #000; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; overflow: hidden; }
+        canvas { max-width: 100%; max-height: 70vh; image-rendering: pixelated; }
+        #controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+        button { width: 60px; height: 60px; background: #333; color: white; border: none; border-radius: 10px; font-size: 20px; }
+    </style>
+</head>
+<body>
+    <div id="container"></div>
+    <div id="controls">
+        <button onclick="control(49)">1</button><button onclick="control(50)">2</button><button onclick="button(51)">3</button>
+        <button onclick="control(52)">4</button><button onclick="control(53)">5</button><button onclick="control(54)">6</button>
+        <button onclick="control(55)">7</button><button onclick="control(56)">8</button><button onclick="control(57)">9</button>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        // Запуск эмулятора J2ME.js
+        var j2me = new J2ME();
+        j2me.loadURL("game.jar", function() {
+            j2me.start();
+        });
+
+        function control(key) {
+            // Эмуляция нажатия клавиш
+            j2me.keyPress(key);
+            setTimeout(() => j2me.keyRelease(key), 100);
+        }
+    </script>
+</body>
+</html>
